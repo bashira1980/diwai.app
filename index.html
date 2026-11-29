@@ -1063,6 +1063,33 @@
             .stats-inner { grid-template-columns: repeat(2,1fr); }
             .cta-inner { padding: 48px 28px; }
             .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+            /* Mobile splash avatars — hide all 20, show 6 at viewport edges */
+            .splash-tool { display: none; }
+            .splash-tool#t1,
+            .splash-tool#t3,
+            .splash-tool#t6,
+            .splash-tool#t11,
+            .splash-tool#t13,
+            .splash-tool#t16 { display: block; }
+
+            /* Row 1 — top edge, above splash text */
+            .splash-tool#t1  { left: 14px !important; right: auto !important; top: 10% !important;
+                               width: 72px !important; height: 72px !important; }
+            .splash-tool#t11 { right: 14px !important; left: auto !important; top: 10% !important;
+                               width: 72px !important; height: 72px !important; }
+
+            /* Row 2 — mid, far-edge so they don't collide with centred text */
+            .splash-tool#t3  { left: 6px !important; right: auto !important; top: 44% !important;
+                               width: 60px !important; height: 60px !important; }
+            .splash-tool#t13 { right: 6px !important; left: auto !important; top: 44% !important;
+                               width: 60px !important; height: 60px !important; }
+
+            /* Row 3 — below splash text, slightly bigger to anchor the frame */
+            .splash-tool#t6  { left: 18px !important; right: auto !important; top: 78% !important;
+                               width: 78px !important; height: 78px !important; }
+            .splash-tool#t16 { right: 18px !important; left: auto !important; top: 78% !important;
+                               width: 78px !important; height: 78px !important; }
         }
     </style>
 </head>
