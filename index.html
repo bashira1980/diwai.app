@@ -101,27 +101,28 @@
             background-clip: text;
         }
 
-        /* Floating avatar circles on splash */
+        /* Floating avatar characters on splash — standalone PNGs, transparent bg */
         .splash-tool {
             position: absolute;
             opacity: 0;
             animation: none;
-            border-radius: 50%;
-            overflow: hidden;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.30));
         }
         .splash-tool img {
             width: 100%; height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
-            /* Zoom in slightly so the PNG's outer border stroke is clipped away */
-            transform: scale(1.06);
+            transition: opacity 0.6s ease;
+        }
+        /* Fade transition between rotations */
+        .splash-tool img.fading {
+            opacity: 0;
         }
 
         @keyframes toolFloat {
-            0%, 100% { transform: translateY(0); }
-            33% { transform: translateY(-14px); }
-            66% { transform: translateY(8px); }
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            33%       { transform: translateY(-16px) rotate(2deg); }
+            66%       { transform: translateY(8px) rotate(-1deg); }
         }
 
         /* ===== SCROLL ANIMATIONS ===== */
@@ -1058,15 +1059,15 @@
     <!-- ambient bg -->
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,122,0,0.06),transparent)"></div>
 
-    <!-- Floating avatar characters -->
-    <div class="splash-tool" id="t1" style="left:calc(50% - 380px);top:calc(50% - 60px);width:72px;height:72px"><img src="images/avatars/diwai_avatar_carpenter.png" alt="Carpenter"></div>
-    <div class="splash-tool" id="t2" style="right:calc(50% - 380px);top:calc(50% - 60px);width:72px;height:72px"><img src="images/avatars/diwai_avatar_plumber.png" alt="Plumber"></div>
-    <div class="splash-tool" id="t3" style="left:calc(50% - 320px);top:calc(50% + 40px);width:64px;height:64px"><img src="images/avatars/diwai_avatar_electrician.png" alt="Electrician"></div>
-    <div class="splash-tool" id="t4" style="right:calc(50% - 320px);top:calc(50% + 40px);width:64px;height:64px"><img src="images/avatars/diwai_avatar_decorator.png" alt="Decorator"></div>
-    <div class="splash-tool" id="t5" style="left:calc(50% - 420px);top:calc(50% + 140px);width:60px;height:60px"><img src="images/avatars/diwai_avatar_cordless_drill.png" alt="Cordless Drill"></div>
-    <div class="splash-tool" id="t6" style="right:calc(50% - 420px);top:calc(50% + 140px);width:60px;height:60px"><img src="images/avatars/diwai_avatar_claw_hammer.png" alt="Claw Hammer"></div>
-    <div class="splash-tool" id="t7" style="left:calc(50% - 360px);top:calc(50% - 160px);width:68px;height:68px"><img src="images/avatars/diwai_avatar_tiler.png" alt="Tiler"></div>
-    <div class="splash-tool" id="t8" style="right:calc(50% - 360px);top:calc(50% - 160px);width:68px;height:68px"><img src="images/avatars/diwai_avatar_bricklayer.png" alt="Bricklayer"></div>
+    <!-- Floating avatar characters — standalone transparent PNGs, rotate through all 20 -->
+    <div class="splash-tool" id="t1" style="left:calc(50% - 390px);top:calc(50% - 100px);width:120px;height:120px"><img src="images/avatars2/diwai_avatar_carpenter.png" alt="Carpenter"></div>
+    <div class="splash-tool" id="t2" style="right:calc(50% - 390px);top:calc(50% - 100px);width:120px;height:120px"><img src="images/avatars2/diwai_avatar_plumber.png" alt="Plumber"></div>
+    <div class="splash-tool" id="t3" style="left:calc(50% - 310px);top:calc(50% + 60px);width:110px;height:110px"><img src="images/avatars2/diwai_avatar_electrician.png" alt="Electrician"></div>
+    <div class="splash-tool" id="t4" style="right:calc(50% - 310px);top:calc(50% + 60px);width:110px;height:110px"><img src="images/avatars2/diwai_avatar_decorator.png" alt="Decorator"></div>
+    <div class="splash-tool" id="t5" style="left:calc(50% - 440px);top:calc(50% + 180px);width:100px;height:100px"><img src="images/avatars2/diwai_avatar_cordless_drill.png" alt="Cordless Drill"></div>
+    <div class="splash-tool" id="t6" style="right:calc(50% - 440px);top:calc(50% + 180px);width:100px;height:100px"><img src="images/avatars2/diwai_avatar_claw_hammer.png" alt="Claw Hammer"></div>
+    <div class="splash-tool" id="t7" style="left:calc(50% - 370px);top:calc(50% - 240px);width:108px;height:108px"><img src="images/avatars2/diwai_avatar_tiler.png" alt="Tiler"></div>
+    <div class="splash-tool" id="t8" style="right:calc(50% - 370px);top:calc(50% - 240px);width:108px;height:108px"><img src="images/avatars2/diwai_avatar_bricklayer.png" alt="Bricklayer"></div>
 
     <div class="splash-line" id="sl1">DIY...</div>
     <div class="splash-line" id="sl2">Do It Yourself...</div>
@@ -1488,14 +1489,60 @@
     const final = document.getElementById('sl4');
     const tools = document.querySelectorAll('.splash-tool');
 
-    // Show tools
+    // All 20 standalone avatar filenames
+    const allAvatars = [
+        'diwai_avatar_carpenter','diwai_avatar_plumber','diwai_avatar_electrician',
+        'diwai_avatar_decorator','diwai_avatar_tiler','diwai_avatar_plasterer',
+        'diwai_avatar_bricklayer','diwai_avatar_flooring_fitter','diwai_avatar_roofer',
+        'diwai_avatar_gardener','diwai_avatar_tap','diwai_avatar_paint_roller',
+        'diwai_avatar_spirit_level','diwai_avatar_tape_measure','diwai_avatar_blueprint',
+        'diwai_avatar_cordless_drill','diwai_avatar_claw_hammer','diwai_avatar_caulking_gun',
+        'diwai_avatar_angle_finder','diwai_avatar_toolbox'
+    ];
+
+    // Assign an initial avatar to each slot (spread evenly)
+    const slotAssignments = tools.length;
+    const avatarQueues = Array.from({length: slotAssignments}, (_, i) => {
+        // Each slot starts at a different offset so they all show different chars
+        const offset = Math.floor(i * allAvatars.length / slotAssignments);
+        return (allAvatars.slice(offset).concat(allAvatars.slice(0, offset)));
+    });
+    const slotIndices = new Array(slotAssignments).fill(0);
+
+    // Show tools with staggered fade-in
     tools.forEach((t, i) => {
         setTimeout(() => {
             t.style.opacity = '1';
-            t.style.animation = `toolFloat ${3 + i * 0.5}s ease-in-out infinite ${i * 0.3}s`;
+            t.style.animation = `toolFloat ${3.5 + i * 0.4}s ease-in-out infinite ${i * 0.25}s`;
             t.style.transition = 'opacity 0.5s ease';
-        }, 200 + i * 100);
+        }, 150 + i * 100);
     });
+
+    // Rotate avatars: every 2.5 seconds, pick a random slot and swap its avatar
+    function rotateOneAvatar() {
+        const slotIdx = Math.floor(Math.random() * tools.length);
+        const tool = tools[slotIdx];
+        const img = tool.querySelector('img');
+        if (!img) return;
+
+        // Advance this slot's queue
+        slotIndices[slotIdx] = (slotIndices[slotIdx] + 1) % allAvatars.length;
+        const nextAvatar = avatarQueues[slotIdx][slotIndices[slotIdx]];
+
+        // Fade out, swap src, fade in
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = `images/avatars2/${nextAvatar}.png`;
+            img.alt = nextAvatar.replace('diwai_avatar_', '').replace(/_/g, ' ');
+            img.style.opacity = '1';
+        }, 400);
+    }
+
+    // Start rotating after splash text sequence completes
+    let rotateInterval = null;
+    setTimeout(() => {
+        rotateInterval = setInterval(rotateOneAvatar, 2200);
+    }, 2000);
 
     const sequence = [
         () => {
@@ -1528,6 +1575,7 @@
         },
         () => {
             splash.classList.add('hidden');
+            if (rotateInterval) clearInterval(rotateInterval);
             document.body.style.overflow = '';
             setTimeout(() => { splash.style.display = 'none'; }, 700);
         }
