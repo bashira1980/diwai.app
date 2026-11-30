@@ -735,24 +735,35 @@
         .feature-card.wide.has-shot .feature-shot img { max-width: 220px; width: 70%; }
         .feature-card.wide.has-shot > .feature-row { flex: 1; padding: 44px 48px; align-self: center; }
 
-        /* Quick Tools carousel */
+        /* Quick Tools — sliding gallery */
         .tool-carousel {
-            width: 100%; height: 360px; position: relative; flex: 0 0 40%;
+            width: 100%; height: 440px; position: relative; flex: 0 0 42%;
             background: linear-gradient(155deg, rgba(255,122,0,0.08), rgba(94,106,210,0.04));
-            border-right: 1px solid var(--border); overflow: hidden;
+            border-right: 1px solid var(--border);
+            overflow: hidden;
         }
-        .tool-carousel .carousel-stage { position: absolute; inset: 0; display: grid; place-items: end center; padding: 44px 32px 0; }
-        .tool-carousel img {
-            max-width: 200px; width: 60%; border-radius: 22px;
+        .tool-stage {
+            position: absolute; inset: 0;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            will-change: transform;
+        }
+        .tool-stage .slide {
+            flex: 0 0 100%;
+            display: grid; place-items: center;
+            padding: 56px 24px 44px; /* room for label (top) and dots (bottom) */
+        }
+        .tool-stage .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto; height: auto;
+            object-fit: contain;
+            border-radius: 20px;
             box-shadow: 0 28px 56px rgba(0,0,0,0.55),
                         0 0 0 1px rgba(255,255,255,0.08),
                         0 0 90px rgba(255,122,0,0.07);
-            position: absolute; bottom: 0;
-            opacity: 0; transform: translateY(16px);
-            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-            pointer-events: none;
+            display: block;
         }
-        .tool-carousel img.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
         .tool-label {
             position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
             font-size: 0.7rem; font-weight: 800; color: var(--orange);
@@ -773,12 +784,17 @@
 
         @media (max-width: 768px) {
             .feature-card.wide.has-shot { flex-direction: column; }
-            .feature-card.wide.has-shot .feature-shot, .tool-carousel {
-                flex: none; padding: 32px 24px 0; min-height: 260px; height: 280px;
+            .feature-card.wide.has-shot .feature-shot {
+                flex: none; padding: 32px 24px 0; min-height: 260px;
                 border-right: none; border-bottom: 1px solid var(--border);
             }
-            .feature-card.wide.has-shot .feature-shot img, .tool-carousel img { max-width: 160px; width: 48%; }
+            .feature-card.wide.has-shot .feature-shot img { max-width: 160px; width: 48%; }
             .feature-card.wide.has-shot > .feature-row { padding: 28px; }
+            .tool-carousel {
+                flex: none; height: 360px;
+                border-right: none; border-bottom: 1px solid var(--border);
+            }
+            .tool-stage .slide { padding: 48px 20px 36px; }
             .feature-shot { min-height: 220px; }
             .feature-shot img { max-width: 140px; width: 46%; }
         }
@@ -1489,14 +1505,14 @@
             <div class="feature-card wide has-shot reveal d2">
                 <div class="tool-carousel" id="toolCarousel">
                     <div class="tool-label" id="toolLabel">Tool Hub</div>
-                    <div class="carousel-stage">
-                        <img src="images/14_tool_hub.png"   alt="Tools hub" class="active" data-label="Tool Hub" loading="lazy">
-                        <img src="images/14_tool_level.png" alt="Spirit Level" data-label="Spirit Level" loading="lazy">
-                        <img src="images/14_tool_color.png" alt="Colour Picker" data-label="Colour Picker" loading="lazy">
-                        <img src="images/14_tool_paint.png" alt="Paint Calculator" data-label="Paint Calculator" loading="lazy">
-                        <img src="images/14_tool_tile.png"  alt="Tile Calculator" data-label="Tile Calculator" loading="lazy">
-                        <img src="images/14_tool_noise.png" alt="Noise Meter" data-label="Noise Meter" loading="lazy">
-                        <img src="images/14_tool_angle.png" alt="Angle Finder" data-label="Angle Finder" loading="lazy">
+                    <div class="tool-stage" id="toolStage">
+                        <div class="slide"><img src="images/14_tool_hub.png"   alt="Tools hub"       data-label="Tool Hub" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_level.png" alt="Spirit Level"    data-label="Spirit Level" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_color.png" alt="Colour Picker"   data-label="Colour Picker" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_paint.png" alt="Paint Calculator" data-label="Paint Calculator" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_tile.png"  alt="Tile Calculator" data-label="Tile Calculator" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_noise.png" alt="Noise Meter"     data-label="Noise Meter" loading="lazy"></div>
+                        <div class="slide"><img src="images/14_tool_angle.png" alt="Angle Finder"    data-label="Angle Finder" loading="lazy"></div>
                     </div>
                     <div class="carousel-dots" id="toolDots"></div>
                 </div>
@@ -1511,8 +1527,8 @@
                 </div>
             </div>
 
-            <!-- ── 4. AI Design Mode (wide) ── -->
-            <div class="feature-card wide has-shot reveal d3">
+            <!-- ── 4. AI Design Mode ── -->
+            <div class="feature-card has-shot reveal d3">
                 <div class="feature-shot"><img src="images/02_design_a_space.png" alt="AI Design Mode" loading="lazy"></div>
                 <div class="feature-row">
                     <div class="feature-icon">
@@ -1520,7 +1536,7 @@
                     </div>
                     <div class="feature-body">
                         <h3>AI Design Mode <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">Premium</span></h3>
-                        <p>Photograph a room and reimagine it completely. AI generates photorealistic redesigns so you can see your vision before you pick up a brush. Compare before and after. Share with friends. Commit with confidence.</p>
+                        <p>Photograph a room and reimagine it completely. AI generates photorealistic redesigns so you can see your vision before you pick up a brush.</p>
                     </div>
                 </div>
             </div>
@@ -1865,11 +1881,12 @@ window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
 
-// ===== QUICK TOOLS CAROUSEL =====
+// ===== QUICK TOOLS SLIDING GALLERY =====
 (function() {
     const carousel = document.getElementById('toolCarousel');
     if (!carousel) return;
-    const slides = carousel.querySelectorAll('img');
+    const stage  = document.getElementById('toolStage');
+    const slides = stage.querySelectorAll('.slide img');
     const label  = document.getElementById('toolLabel');
     const dotsEl = document.getElementById('toolDots');
     if (!slides.length) return;
@@ -1884,36 +1901,38 @@ window.addEventListener('scroll', () => {
 
     let current = 0;
     function show(i) {
-        slides[current].classList.remove('active');
-        dots[current].classList.remove('active');
         current = (i + slides.length) % slides.length;
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
+        stage.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
         label.style.opacity = '0';
         setTimeout(() => {
             label.textContent = slides[current].dataset.label || slides[current].alt;
             label.style.opacity = '1';
-        }, 200);
+        }, 220);
     }
 
-    // Auto-advance every 3s, pause when carousel is off-screen
+    // Auto-advance every 3.2s, pause when off-screen
     let timer = null;
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                if (!timer) timer = setInterval(() => show(current + 1), 3000);
-            } else {
-                if (timer) { clearInterval(timer); timer = null; }
-            }
-        });
+    const start = () => { if (!timer) timer = setInterval(() => show(current + 1), 3200); };
+    const stop  = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => e.isIntersecting ? start() : stop());
     }, { threshold: 0.3 });
     io.observe(carousel);
 
-    // Click a dot to jump
+    // Dots to jump
     dots.forEach((d, i) => d.addEventListener('click', () => {
-        show(i);
-        if (timer) { clearInterval(timer); timer = setInterval(() => show(current + 1), 3000); }
+        show(i); stop(); start();
     }));
+
+    // Touch swipe
+    let sx = 0;
+    carousel.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend',   e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); stop(); start(); }
+    }, { passive: true });
 })();
 
 // ===== SCROLL REVEALS =====
