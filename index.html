@@ -704,6 +704,85 @@
             grid-column: 1 / -1;
         }
 
+        /* ---- Feature cards with screenshot ---- */
+        .feature-card.has-shot { flex-direction: column; padding: 0; overflow: hidden; gap: 0; }
+        .feature-shot {
+            width: 100%;
+            background: linear-gradient(155deg, rgba(255,122,0,0.08), rgba(94,106,210,0.04));
+            padding: 32px 24px 0;
+            display: grid; place-items: end center;
+            min-height: 260px; overflow: hidden; position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+        .feature-shot img {
+            max-width: 160px; width: 52%;
+            border-radius: 22px;
+            box-shadow: 0 28px 56px rgba(0,0,0,0.55),
+                        0 0 0 1px rgba(255,255,255,0.08),
+                        0 0 90px rgba(255,122,0,0.07);
+            transition: transform 0.5s var(--ease);
+            display: block;
+        }
+        .feature-card.has-shot:hover .feature-shot img { transform: translateY(-10px); }
+        .feature-row { display: flex; gap: 20px; padding: 26px 28px 28px; align-items: flex-start; }
+
+        /* Wide variant: screenshot on the right */
+        .feature-card.wide.has-shot { flex-direction: row; padding: 0; align-items: stretch; }
+        .feature-card.wide.has-shot .feature-shot {
+            flex: 0 0 40%; padding: 44px 32px 0; min-height: 360px;
+            border-bottom: none; border-right: 1px solid var(--border);
+        }
+        .feature-card.wide.has-shot .feature-shot img { max-width: 220px; width: 70%; }
+        .feature-card.wide.has-shot > .feature-row { flex: 1; padding: 44px 48px; align-self: center; }
+
+        /* Quick Tools carousel */
+        .tool-carousel {
+            width: 100%; height: 360px; position: relative; flex: 0 0 40%;
+            background: linear-gradient(155deg, rgba(255,122,0,0.08), rgba(94,106,210,0.04));
+            border-right: 1px solid var(--border); overflow: hidden;
+        }
+        .tool-carousel .carousel-stage { position: absolute; inset: 0; display: grid; place-items: end center; padding: 44px 32px 0; }
+        .tool-carousel img {
+            max-width: 200px; width: 60%; border-radius: 22px;
+            box-shadow: 0 28px 56px rgba(0,0,0,0.55),
+                        0 0 0 1px rgba(255,255,255,0.08),
+                        0 0 90px rgba(255,122,0,0.07);
+            position: absolute; bottom: 0;
+            opacity: 0; transform: translateY(16px);
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+            pointer-events: none;
+        }
+        .tool-carousel img.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .tool-label {
+            position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+            font-size: 0.7rem; font-weight: 800; color: var(--orange);
+            text-transform: uppercase; letter-spacing: 0.12em;
+            background: rgba(255,122,0,0.12); padding: 5px 12px;
+            border-radius: 999px; border: 1px solid rgba(255,122,0,0.25);
+            z-index: 2; transition: opacity 0.3s ease;
+        }
+        .carousel-dots {
+            position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 6px; z-index: 2;
+        }
+        .carousel-dots span {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: rgba(255,255,255,0.25); transition: background 0.3s, width 0.3s;
+        }
+        .carousel-dots span.active { background: var(--orange); width: 18px; border-radius: 3px; }
+
+        @media (max-width: 768px) {
+            .feature-card.wide.has-shot { flex-direction: column; }
+            .feature-card.wide.has-shot .feature-shot, .tool-carousel {
+                flex: none; padding: 32px 24px 0; min-height: 260px; height: 280px;
+                border-right: none; border-bottom: 1px solid var(--border);
+            }
+            .feature-card.wide.has-shot .feature-shot img, .tool-carousel img { max-width: 160px; width: 48%; }
+            .feature-card.wide.has-shot > .feature-row { padding: 28px; }
+            .feature-shot { min-height: 220px; }
+            .feature-shot img { max-width: 140px; width: 46%; }
+        }
+
         /* Avatar-showcase feature card */
         .feature-card.avatar-showcase {
             flex-direction: column;
@@ -1377,101 +1456,161 @@
         <p class="section-sub reveal d2">DIWAI combines AI vision, real pricing, and step-by-step guidance into one tool.</p>
 
         <div class="features-grid">
-            <div class="feature-card reveal d2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>AI Fix Mode</h3>
-                    <p>Photograph any problem — a broken hinge, a damp patch, cracked plaster — and get a targeted repair plan instantly.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>AI Plan Mode</h3>
-                    <p>Describe or photograph your project. Get a complete plan broken into clear, manageable steps with time estimates.</p>
-                </div>
-            </div>
-            <div class="feature-card wide reveal d3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Quick Tools <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">New in v1.4</span></h3>
-                    <p>Six pro utilities built into the app. <strong>Spirit Level</strong> with level, plumb and 45° modes. <strong>Color Picker</strong> that matches any photo to real paint across three brands and flags the cheapest tin. <strong>Paint &amp; Tile Calculators</strong> that factor in paint type and grout spacing. <strong>Noise Meter</strong> with real-world comparisons. <strong>Angle Finder</strong> that buzzes when you hit your target.</p>
-                </div>
-            </div>
-            <div class="feature-card wide reveal d2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>AI Design Mode <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">Premium</span></h3>
-                    <p>Photograph a room and reimagine it completely. AI generates photorealistic redesigns so you can see your vision before you pick up a brush. Compare before and after. Share with friends. Commit with confidence.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12l3 3 5-6"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Check My Work</h3>
-                    <p>Snap a photo of each step as you finish. AI validates it against the plan — catching mistakes before they become expensive.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Shopping List with Real Prices</h3>
-                    <p>Automatically builds a materials list with live prices from stores near you. No more guessing what things cost.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Nearby Stores</h3>
-                    <p>Finds B&Q, Screwfix, Toolstation and more near you. Shows opening hours and distance so you can pick up what you need fast.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Safety Guidance</h3>
-                    <p>Every plan includes safety warnings, required PPE, and when to call a professional — so you never take unnecessary risks.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Voice Control</h3>
-                    <p>Hands covered in paint? Navigate steps, ask questions, and control the app entirely by voice while you work.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal d2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-                <div class="feature-body">
-                    <h3>Community</h3>
-                    <p>Finished a project? Share it, swap tips with other DIYers, ask questions, and get real answers from people who've done the same job.</p>
-                </div>
-            </div>
-            
-            
 
-            <!-- Wide showcase: Avatar Profile Selection (new in v1.6) -->
-            <div class="feature-card wide avatar-showcase reveal d2">
+            <!-- ── 1. AI Fix Mode ── -->
+            <div class="feature-card has-shot reveal d2">
+                <div class="feature-shot"><img src="images/01_camera_design_mode.png" alt="AI Fix Mode screen" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>AI Fix Mode</h3>
+                        <p>Photograph any problem — a broken hinge, a damp patch, cracked plaster — and get a targeted repair plan instantly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 2. AI Plan Mode ── -->
+            <div class="feature-card has-shot reveal d3">
+                <div class="feature-shot"><img src="images/03_plan_a_project.png" alt="AI Plan Mode screen" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>AI Plan Mode</h3>
+                        <p>Describe or photograph your project. Get a complete plan broken into clear, manageable steps with time estimates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 3. Quick Tools (wide) with CAROUSEL ── -->
+            <div class="feature-card wide has-shot reveal d2">
+                <div class="tool-carousel" id="toolCarousel">
+                    <div class="tool-label" id="toolLabel">Tool Hub</div>
+                    <div class="carousel-stage">
+                        <img src="images/14_tool_hub.png"   alt="Tools hub" class="active" data-label="Tool Hub" loading="lazy">
+                        <img src="images/14_tool_level.png" alt="Spirit Level" data-label="Spirit Level" loading="lazy">
+                        <img src="images/14_tool_color.png" alt="Colour Picker" data-label="Colour Picker" loading="lazy">
+                        <img src="images/14_tool_paint.png" alt="Paint Calculator" data-label="Paint Calculator" loading="lazy">
+                        <img src="images/14_tool_tile.png"  alt="Tile Calculator" data-label="Tile Calculator" loading="lazy">
+                        <img src="images/14_tool_noise.png" alt="Noise Meter" data-label="Noise Meter" loading="lazy">
+                        <img src="images/14_tool_angle.png" alt="Angle Finder" data-label="Angle Finder" loading="lazy">
+                    </div>
+                    <div class="carousel-dots" id="toolDots"></div>
+                </div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Quick Tools <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">12 tools</span></h3>
+                        <p>Pro utilities built into the app. <strong>Spirit Level</strong>, <strong>Colour Picker</strong> with 3-brand paint match, <strong>Paint &amp; Tile Calculators</strong>, <strong>Noise Meter</strong>, <strong>Angle Finder</strong>, <strong>Converter</strong>, <strong>Snagging List</strong>, <strong>Tape Measure</strong>, plus the new <strong>Nails &amp; Screws</strong>, <strong>Power Tools</strong> and <strong>Hand Tools</strong> guides with nearby-store lookups.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 4. AI Design Mode (wide) ── -->
+            <div class="feature-card wide has-shot reveal d3">
+                <div class="feature-shot"><img src="images/02_design_a_space.png" alt="AI Design Mode" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>AI Design Mode <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">Premium</span></h3>
+                        <p>Photograph a room and reimagine it completely. AI generates photorealistic redesigns so you can see your vision before you pick up a brush. Compare before and after. Share with friends. Commit with confidence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 5. Check My Work ── -->
+            <div class="feature-card has-shot reveal d2">
+                <div class="feature-shot"><img src="images/06_step_execution.png" alt="Check My Work" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12l3 3 5-6"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Check My Work</h3>
+                        <p>Snap a photo of each step as you finish. AI validates it against the plan — catching mistakes before they become expensive.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 6. Shopping List ── -->
+            <div class="feature-card has-shot reveal d3">
+                <div class="feature-shot"><img src="images/05_shopping_list.png" alt="Shopping List with real prices" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Shopping List with Real Prices</h3>
+                        <p>Automatically builds a materials list with live prices from stores near you. No more guessing what things cost.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 7. Nearby Stores ── -->
+            <div class="feature-card has-shot reveal d3">
+                <div class="feature-shot"><img src="images/07_nearby_stores.png" alt="Nearby Stores" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Nearby Stores</h3>
+                        <p>Finds B&amp;Q, Screwfix, Toolstation and more near you. Shows opening hours and distance so you can pick up what you need fast.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 8. Safety Guidance ── -->
+            <div class="feature-card has-shot reveal d2">
+                <div class="feature-shot"><img src="images/04_project_overview.png" alt="Safety Guidance" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Safety Guidance</h3>
+                        <p>Every plan includes safety warnings, required PPE, and when to call a professional — so you never take unnecessary risks.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 9. Voice Control ── -->
+            <div class="feature-card has-shot reveal d3">
+                <div class="feature-shot"><img src="images/06_step_execution.png" alt="Voice Control" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Voice Control</h3>
+                        <p>Hands covered in paint? Navigate steps, ask questions, and control the app entirely by voice while you work.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 10. Community ── -->
+            <div class="feature-card has-shot reveal d2">
+                <div class="feature-shot"><img src="images/08_profile.png" alt="Community" loading="lazy"></div>
+                <div class="feature-row">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="feature-body">
+                        <h3>Community</h3>
+                        <p>Finished a project? Share it, swap tips with other DIYers, ask questions, and get real answers from people who've done the same job.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 11. Your DIY Character (wide, avatar showcase) ── -->
+            <div class="feature-card wide avatar-showcase reveal d3">
                 <div class="feature-row">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -1496,6 +1635,7 @@
                     <img src="images/avatars2/diwai_avatar_paint_roller.png" alt="Paint Roller" loading="lazy">
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1724,6 +1864,57 @@ const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
+
+// ===== QUICK TOOLS CAROUSEL =====
+(function() {
+    const carousel = document.getElementById('toolCarousel');
+    if (!carousel) return;
+    const slides = carousel.querySelectorAll('img');
+    const label  = document.getElementById('toolLabel');
+    const dotsEl = document.getElementById('toolDots');
+    if (!slides.length) return;
+
+    // Build dots
+    slides.forEach((_, i) => {
+        const d = document.createElement('span');
+        if (i === 0) d.classList.add('active');
+        dotsEl.appendChild(d);
+    });
+    const dots = dotsEl.querySelectorAll('span');
+
+    let current = 0;
+    function show(i) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (i + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+        label.style.opacity = '0';
+        setTimeout(() => {
+            label.textContent = slides[current].dataset.label || slides[current].alt;
+            label.style.opacity = '1';
+        }, 200);
+    }
+
+    // Auto-advance every 3s, pause when carousel is off-screen
+    let timer = null;
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                if (!timer) timer = setInterval(() => show(current + 1), 3000);
+            } else {
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+        });
+    }, { threshold: 0.3 });
+    io.observe(carousel);
+
+    // Click a dot to jump
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+        show(i);
+        if (timer) { clearInterval(timer); timer = setInterval(() => show(current + 1), 3000); }
+    }));
+})();
 
 // ===== SCROLL REVEALS =====
 const revealEls = document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
