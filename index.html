@@ -802,40 +802,33 @@
             .feature-shot img { max-width: 140px; width: 46%; }
         }
 
-        /* Avatar-showcase feature card */
-        .feature-card.avatar-showcase {
-            flex-direction: column;
-            gap: 24px;
-            background: linear-gradient(135deg, rgba(255,122,0,0.06), rgba(94,106,210,0.04));
-            border-color: rgba(255,122,0,0.18);
-        }
-        .feature-card.avatar-showcase > .feature-row {
+        /* Avatar grid inside a narrow feature-shot */
+        .feature-shot.avatar-shot {
+            padding: 32px 24px 28px;
             display: flex;
-            gap: 24px;
-            align-items: flex-start;
-            width: 100%;
-        }
-        .avatar-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px 16px;
-            width: 100%;
+            align-items: center;
             justify-content: center;
-            padding-top: 4px;
         }
-        .avatar-strip img {
-            width: 84px;
-            height: 84px;
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px 22px;
+            width: 100%;
+            max-width: 340px;
+        }
+        .avatar-grid img {
+            width: 100%;
+            aspect-ratio: 1;
             object-fit: contain;
-            filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35));
+            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
             transition: transform 0.35s var(--ease);
             animation: avatarFloat 5s ease-in-out infinite;
         }
-        .avatar-strip img:nth-child(odd)  { animation-delay: -1.5s; }
-        .avatar-strip img:nth-child(3n)   { animation-delay: -2.8s; }
-        .avatar-strip img:nth-child(4n)   { animation-delay: -0.6s; }
-        .avatar-strip img:hover {
-            transform: translateY(-6px) scale(1.06);
+        .avatar-grid img:nth-child(odd)  { animation-delay: -1.5s; }
+        .avatar-grid img:nth-child(3n)   { animation-delay: -2.8s; }
+        .avatar-grid img:nth-child(4n)   { animation-delay: -0.6s; }
+        .avatar-grid img:hover {
+            transform: translateY(-5px) scale(1.08);
         }
         @keyframes avatarFloat {
             0%, 100% { transform: translateY(0); }
@@ -1628,30 +1621,26 @@
                 </div>
             </div>
 
-            <!-- ── 11. Your DIY Character (wide, avatar showcase) ── -->
-            <div class="feature-card wide avatar-showcase reveal d3">
+            <!-- ── 11. Your DIY Character (narrow, next to Community) ── -->
+            <div class="feature-card has-shot reveal d3">
+                <div class="feature-shot avatar-shot">
+                    <div class="avatar-grid">
+                        <img src="images/avatars2/diwai_avatar_carpenter.png" alt="Carpenter" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_plumber.png" alt="Plumber" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_electrician.png" alt="Electrician" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_cordless_drill.png" alt="Cordless Drill" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_claw_hammer.png" alt="Claw Hammer" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_spirit_level.png" alt="Spirit Level" loading="lazy">
+                    </div>
+                </div>
                 <div class="feature-row">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <div class="feature-body">
                         <h3>Your DIY Character <span style="font-size:0.75rem;font-weight:500;color:var(--orange);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);padding:2px 8px;border-radius:980px;vertical-align:middle;margin-left:6px">New in v1.6</span></h3>
-                        <p>Pick a character that matches your style. 10 <strong>trade specialists</strong> — Carpenter, Plumber, Electrician, Decorator, Tiler, Plasterer, Bricklayer, Flooring Fitter, Roofer, Gardener — plus 9 cute <strong>tool mascots</strong> like Chuck the Cordless Drill, Claw the Hammer, Bubble the Spirit Level and Tape the Tape Measure. Classic icons still available if you prefer a simpler look.</p>
+                        <p>Pick a character that matches your DIY style — 10 trade specialists and 9 cute tool mascots. Classic icons still available if you prefer a simpler look.</p>
                     </div>
-                </div>
-                <div class="avatar-strip">
-                    <img src="images/avatars2/diwai_avatar_carpenter.png" alt="Carpenter" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_plumber.png" alt="Plumber" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_electrician.png" alt="Electrician" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_decorator.png" alt="Decorator" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_tiler.png" alt="Tiler" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_bricklayer.png" alt="Bricklayer" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_gardener.png" alt="Gardener" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_cordless_drill.png" alt="Cordless Drill" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_claw_hammer.png" alt="Claw Hammer" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_spirit_level.png" alt="Spirit Level" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_tape_measure.png" alt="Tape Measure" loading="lazy">
-                    <img src="images/avatars2/diwai_avatar_paint_roller.png" alt="Paint Roller" loading="lazy">
                 </div>
             </div>
 
