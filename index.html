@@ -735,7 +735,7 @@
         .feature-card.wide.has-shot .feature-shot img { max-width: 220px; width: 70%; }
         .feature-card.wide.has-shot > .feature-row { flex: 1; padding: 44px 48px; align-self: center; }
 
-        /* Quick Tools — sliding gallery */
+        /* Quick Tools — sliding gallery (matches feature-shot visual size) */
         .tool-carousel {
             width: 100%; height: 440px; position: relative; flex: 0 0 42%;
             background: linear-gradient(155deg, rgba(255,122,0,0.08), rgba(94,106,210,0.04));
@@ -750,15 +750,17 @@
         }
         .tool-stage .slide {
             flex: 0 0 100%;
-            display: grid; place-items: center;
-            padding: 56px 24px 44px; /* room for label (top) and dots (bottom) */
+            display: grid;
+            place-items: end center;        /* anchor bottom-centre like .feature-shot */
+            padding: 48px 24px 40px;        /* room for label on top and dots on bottom */
         }
         .tool-stage .slide img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto; height: auto;
+            /* Match the size used in AI Fix / AI Plan screenshots */
+            max-width: 160px;
+            width: 52%;
+            height: auto;                    /* full phone visible, nothing cropped */
             object-fit: contain;
-            border-radius: 20px;
+            border-radius: 22px;
             box-shadow: 0 28px 56px rgba(0,0,0,0.55),
                         0 0 0 1px rgba(255,255,255,0.08),
                         0 0 90px rgba(255,122,0,0.07);
@@ -791,10 +793,11 @@
             .feature-card.wide.has-shot .feature-shot img { max-width: 160px; width: 48%; }
             .feature-card.wide.has-shot > .feature-row { padding: 28px; }
             .tool-carousel {
-                flex: none; height: 360px;
+                flex: none; height: 400px;
                 border-right: none; border-bottom: 1px solid var(--border);
             }
-            .tool-stage .slide { padding: 48px 20px 36px; }
+            .tool-stage .slide { padding: 48px 20px 40px; }
+            .tool-stage .slide img { max-width: 150px; width: 50%; }
             .feature-shot { min-height: 220px; }
             .feature-shot img { max-width: 140px; width: 46%; }
         }
