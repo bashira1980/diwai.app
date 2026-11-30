@@ -713,6 +713,7 @@
             display: grid; place-items: end center;
             min-height: 260px; overflow: hidden; position: relative;
             border-bottom: 1px solid var(--border);
+            flex: 1;   /* absorb row-height slack so text rows align across cards */
         }
         .feature-shot img {
             max-width: 160px; width: 52%;
@@ -806,7 +807,7 @@
         .feature-shot.avatar-shot {
             padding: 32px 24px 28px;
             display: flex;
-            align-items: center;
+            align-items: flex-end;   /* bottom-anchored like phone screenshots */
             justify-content: center;
         }
         .avatar-grid {
