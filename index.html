@@ -812,22 +812,25 @@
         }
         .avatar-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px 22px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px 12px;
             width: 100%;
-            max-width: 340px;
+            max-width: 480px;
         }
         .avatar-grid img {
             width: 100%;
             aspect-ratio: 1;
             object-fit: contain;
-            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+            filter: drop-shadow(0 5px 12px rgba(0,0,0,0.35));
             transition: transform 0.35s var(--ease);
             animation: avatarFloat 5s ease-in-out infinite;
         }
-        .avatar-grid img:nth-child(odd)  { animation-delay: -1.5s; }
-        .avatar-grid img:nth-child(3n)   { animation-delay: -2.8s; }
-        .avatar-grid img:nth-child(4n)   { animation-delay: -0.6s; }
+        /* Varied float timing so adjacent avatars bob differently */
+        .avatar-grid img:nth-child(5n+1) { animation-delay: 0s;    animation-duration: 4.8s; }
+        .avatar-grid img:nth-child(5n+2) { animation-delay: -1.2s; animation-duration: 5.4s; }
+        .avatar-grid img:nth-child(5n+3) { animation-delay: -2.4s; animation-duration: 4.4s; }
+        .avatar-grid img:nth-child(5n+4) { animation-delay: -0.8s; animation-duration: 5.6s; }
+        .avatar-grid img:nth-child(5n+5) { animation-delay: -3.2s; animation-duration: 5.0s; }
         .avatar-grid img:hover {
             transform: translateY(-5px) scale(1.08);
         }
@@ -1626,12 +1629,24 @@
             <div class="feature-card has-shot reveal d3">
                 <div class="feature-shot avatar-shot">
                     <div class="avatar-grid">
-                        <img src="images/avatars2/diwai_avatar_carpenter.png" alt="Carpenter" loading="lazy">
-                        <img src="images/avatars2/diwai_avatar_plumber.png" alt="Plumber" loading="lazy">
-                        <img src="images/avatars2/diwai_avatar_electrician.png" alt="Electrician" loading="lazy">
+                        <!-- Row 1 — trades + tools mixed -->
+                        <img src="images/avatars2/diwai_avatar_carpenter.png"    alt="Carpenter" loading="lazy">
                         <img src="images/avatars2/diwai_avatar_cordless_drill.png" alt="Cordless Drill" loading="lazy">
-                        <img src="images/avatars2/diwai_avatar_claw_hammer.png" alt="Claw Hammer" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_plumber.png"      alt="Plumber" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_paint_roller.png"  alt="Paint Roller" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_electrician.png"  alt="Electrician" loading="lazy">
+                        <!-- Row 2 -->
                         <img src="images/avatars2/diwai_avatar_spirit_level.png" alt="Spirit Level" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_decorator.png"    alt="Decorator" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_claw_hammer.png"  alt="Claw Hammer" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_tiler.png"        alt="Tiler" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_tape_measure.png" alt="Tape Measure" loading="lazy">
+                        <!-- Row 3 -->
+                        <img src="images/avatars2/diwai_avatar_plasterer.png"    alt="Plasterer" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_angle_finder.png" alt="Angle Finder" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_bricklayer.png"   alt="Bricklayer" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_blueprint.png"    alt="Blueprint" loading="lazy">
+                        <img src="images/avatars2/diwai_avatar_gardener.png"     alt="Gardener" loading="lazy">
                     </div>
                 </div>
                 <div class="feature-row">
